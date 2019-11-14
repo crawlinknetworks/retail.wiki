@@ -1,0 +1,32 @@
+module: product
+
+MODEL:
+```
+ const schema = new mongoose.Schema({
+    org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
+    products: { type: mongoose.Schema.Types.ObjectId, ref: 'products' },
+    category: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
+    brand: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
+    stockNo:String, // Auto generate number
+    name: String,
+    desc: String,
+    model: String,
+    batch: String,
+    extId: String,  // External ID required to store other software product Id
+    expiryAt: Date,
+    purchasePrice: Number,
+    quantity: Number,
+    unit: String,
+}, { timestamps: true });
+```
+
+API:
+
+```
+router.get("/api/stocks", AuthCtrl.checkUserIdToken, StockCtrl.getAllStocks);
+router.get("/api/stocks/:stockId", AuthCtrl.checkUserIdToken, StockCtrl.getStock);
+router.post("/api/stocks", AuthCtrl.checkUserIdToken, StockCtrl.createStock);
+router.put("/api/stocks/:stockId", AuthCtrl.checkUserIdToken, StockCtrl.updateStock);
+router.delete("/api/stocks/:stockId", AuthCtrl.checkUserIdToken, StockCtrl.deleteStock);
+
+```
