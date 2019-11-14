@@ -2,7 +2,7 @@ module: product
 
 MODEL:
 ```
- const schema = new mongoose.Schema({
+const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
     products: { type: mongoose.Schema.Types.ObjectId, ref: 'products' },
     category: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
@@ -10,6 +10,7 @@ MODEL:
     stockNo:String, // Auto generate number
     name: String,
     desc: String,
+    hsn: String, // HSN code as per standards, https://cleartax.in/s/gst-hsn-lookup
     model: String,
     batch: String,
     extId: String,  // External ID required to store other software product Id
@@ -18,6 +19,7 @@ MODEL:
     quantity: Number,
     unit: String,
 }, { timestamps: true });
+
 ```
 
 API:
