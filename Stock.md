@@ -2,12 +2,13 @@ module: product
 
 MODEL:
 ```
+
 const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
     products: { type: mongoose.Schema.Types.ObjectId, ref: 'products' },
     category: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
     brand: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
-    stockNo:String, // Auto generate number
+    stockNo: String, // Auto generate number
     name: String,
     desc: String,
     hsn: String, // HSN code as per standards, https://cleartax.in/s/gst-hsn-lookup
@@ -16,8 +17,16 @@ const schema = new mongoose.Schema({
     extId: String,  // External ID required to store other software product Id
     expiryAt: Date,
     purchasePrice: Number,
-    quantity: Number,
-    unit: String,
+    quantity: Number,  // Total quantity including all items
+    unit: String, // Stock Unit
+    isActive: Boolean,
+    items: [{  // Stocks based on different batch or model
+        model: String,
+        batch: String,
+        expiryAt: String,
+        purchasePrice: Number,
+        quantity: Number,
+    }]
 }, { timestamps: true });
 
 ```
