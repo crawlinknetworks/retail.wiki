@@ -1,4 +1,4 @@
-module: product
+module: stock
 
 MODEL:
 ```
