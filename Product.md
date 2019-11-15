@@ -2,6 +2,7 @@ module: product
 
 MODEL:
 ```
+
 const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
     stock: { type: mongoose.Schema.Types.ObjectId, ref: 'stocks' },
@@ -12,17 +13,39 @@ const schema = new mongoose.Schema({
     code: String,
     barcode: String,
     extId: String,  // External ID required to store other software product Id
-    salePrice: Number,
-    salePriceA: Number,  // Price for A category customers, required by Distributors
-    salePriceB: Number,  // Price for B category customers, required by Distributors
-    salePriceC: Number,  // Price for C category customers, required by Distributors
-    convertion: Number,  // Number of stock quantity affected (saleQuantity * convertion = affectedStock)
-    unit: String,   // Sales unit
+    salePrice: Number, // Unit price
+    discountPercent: Number,
+    discountAmount: Number,
+    salePriceGroups: [{ // sale price will be different for each customer price group, like calss A customer, class B customer, Class C Customer
+        group: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
+        salePrice: Number, // Unit price based on sales price group
+    }],
+    conversions: [{ // incase of comobo sale, or corss saling product, usefull for stock update
+        stock: { type: mongoose.Schema.Types.ObjectId, ref: 'stocks' },
+        unit: { type: Number, default: 1 },  // stock conversion
+        price: { type: Number, default: 0 },  // unit price of cross salling product, default is 0
+    }],
     taxes: [{
         _id: false,
         tax: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
         percent: Number,
     }],
+
+    items: [{ // If a stock has different model or batch, sale price of that items
+        model: String,
+        batch: String,
+        salePrice: Number,
+        salePriceGroups: [{ // sale price will be different for each customer price group, like calss A customer, class B customer, Class C Customer
+            group: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
+            salePrice: Number, // Unit price based on sales price group
+        }],
+    }],
+
+    purchageStockPrice:Number, // what is the actual purchage price of the goods, including all paticipate stock, usefull for profite calucalte
+    saleStockPrice:Number, // what is the actual sale price of the goos, including all paticipated stocks, usefull for profit calucate
+
+    canReturn:Boolean, // This is use for cat this product is returnable
+    isActive: Boolean,
 }, { timestamps: true });
 
 ```
