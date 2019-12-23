@@ -2,7 +2,6 @@ module: stock
 
 MODEL:
 ```
-
 const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
     // products: { type: mongoose.Schema.Types.ObjectId, ref: 'products' },
@@ -21,6 +20,7 @@ const schema = new mongoose.Schema({
     unit: String, // Stock Unit
     isActive: Boolean,
     items: [{  // Stocks based on different batch or model
+        purchase: { type: mongoose.Schema.Types.ObjectId, ref: 'purchases' },
         date: Date,
         model: String,
         batch: String,
@@ -29,8 +29,18 @@ const schema = new mongoose.Schema({
         purchaseQuantity: Number,
         stockQuantity: Number, // initiall it is same as purchaseQuantity
         note: String,
+        netAmount: Number,
+        totalAmount: Number,
+        taxAmount: Number,
+        taxes: [{
+            _id: false,
+            name: String,  // SGST,CGST,IGST
+            percent: Number,
+            amount: Number,
+        }],
     }]
 }, { timestamps: true });
+
 
 ```
 
