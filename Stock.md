@@ -2,9 +2,9 @@ module: stock
 
 MODEL:
 ```
+
 const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
-    // products: { type: mongoose.Schema.Types.ObjectId, ref: 'products' },
     categories: [{ type: mongoose.Schema.Types.ObjectId, ref: 'categories' }],
     brand: { type: mongoose.Schema.Types.ObjectId, ref: 'categories' },
     sid: Number, // Auto generate number
@@ -19,28 +19,15 @@ const schema = new mongoose.Schema({
     // quantity: Number,  // Total quantity including all items
     unit: String, // Stock Unit
     isActive: Boolean,
-    items: [{  // Stocks based on different batch or model
-        purchase: { type: mongoose.Schema.Types.ObjectId, ref: 'purchases' },
-        date: Date,
-        model: String,
-        batch: String,
-        expiryAt: String,
-        purchasePrice: Number,
-        purchaseQuantity: Number,
-        stockQuantity: Number, // initiall it is same as purchaseQuantity
+    items: [{  // Purchase based on different batch or model
+        model: { type: String, default: 'NA' },
+        batch: { type: String, default: 'NA' },
+        expiryAt: Date,
+        quantity: Number,
+        price: Number,
         note: String,
-        netAmount: Number,
-        totalAmount: Number,
-        taxAmount: Number,
-        taxes: [{
-            _id: false,
-            name: String,  // SGST,CGST,IGST
-            percent: Number,
-            amount: Number,
-        }],
     }]
 }, { timestamps: true });
-
 
 ```
 
