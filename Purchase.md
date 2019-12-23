@@ -22,6 +22,24 @@ const schema = new mongoose.Schema({
     balanceAmount: Number,
     note: String,
     file: String,
+    items: [{  // Purchase based on different batch or model
+        stock: { type: mongoose.Schema.Types.ObjectId, ref: 'stocks' },
+        model: { type: String, default: 'NA' },
+        batch: { type: String, default: 'NA' },
+        expiryAt: Date,
+        price: Number,
+        quantity: Number,
+        note: String,
+        netAmount: Number,
+        totalAmount: Number,
+        taxAmount: Number,
+        taxes: [{
+            _id: false,
+            name: String,  // SGST,CGST,IGST
+            percent: Number,
+            amount: Number,
+        }],
+    }]
 }, { timestamps: true });
 
 
